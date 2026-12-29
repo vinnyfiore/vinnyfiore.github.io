@@ -73,8 +73,8 @@
             </tr>
             <tr>
               <td>Search and movie-request information</td>
-              <td>Movie-title searches, imported film titles and years used for matching, TMDB movie IDs (also of films in your library whose genres or running times your statistics or the film picker need), requested image paths, and language or region parameters, including the region for which you want to see streaming services</td>
-              <td>The app sends these requests directly to The Movie Database (“TMDB”) to return movie metadata and images. Majestic 35 does not keep a persistent in-app search history, but TMDB may receive the request, your IP address, and related network information under its own privacy practices. A stored absolute poster or backdrop URL may also cause the app to request an image from that URL’s host, which receives your IP address and related network information.</td>
+              <td>Movie-title searches, imported film titles and years used for matching, TMDB movie IDs (also of films in your library, or watched by people you follow, whose genres or running times your statistics or the film picker need), requested image paths, and language or region parameters, including the region for which you want to see streaming services</td>
+              <td>The app sends these requests directly to The Movie Database (“TMDB”) to return movie metadata and images. Majestic 35 does not keep a persistent in-app search history, but TMDB may receive the request, your IP address, and related network information under its own privacy practices. Versions earlier than 2.24 may also request an image from another host when a stored image address names one, and that host then receives your IP address and related network information. Starting with version 2.24, the app loads movie images only from TMDB.</td>
             </tr>
             <tr>
               <td>Import information</td>
@@ -89,7 +89,7 @@
             <tr>
               <td>Technical, security, and diagnostic information</td>
               <td>IP address, user-agent information, app and OS version, device and session information, Firebase installation and Crashlytics identifiers, app-attestation material and tokens, crash traces, performance information, error reports, and other diagnostics</td>
-              <td>Firebase and Apple collect or process this information automatically to authenticate requests, protect the service, verify app integrity, diagnose crashes, and maintain reliability. Majestic 35 does not intentionally attach your Majestic 35 account user ID to Crashlytics reports. If Sign in with Apple fails, the error report includes the reason code (for example, that two-factor authentication is off or that the Apple Account is under the allowed age), and it can include your email address if that address already belongs to a Majestic 35 account with a password.</td>
+              <td>Firebase and Apple collect or process this information automatically to authenticate requests, protect the service, verify app integrity, diagnose crashes, and maintain reliability. Majestic 35 does not intentionally attach your Majestic 35 account user ID to Crashlytics reports. If Sign in with Apple fails, the error report includes the reason code (for example, that two-factor authentication is off or that the Apple Account is under the allowed age). In versions earlier than 2.24, an error report can also include your email address if that address already belongs to a Majestic 35 account with a password.</td>
             </tr>
             <tr>
               <td>On-device information</td>
@@ -157,7 +157,7 @@
       </ul>
       <p>Two current-version limitations matter:</p>
       <ol>
-        <li>If you created your account with a version of Majestic 35 earlier than 2.23, Majestic 35 may keep your email address (or your Apple private relay address) with your username, so that accounts with a password can sign in with the username as well as the email address. Anyone who knows or guesses your exact username, including a person who is not signed in, can look up that address and your Firebase user ID. Signed-in users can search for usernames by their first letters, so they can find a username without knowing it. For accounts created with version 2.23 or later, the email address is not kept with the username, and only the user ID can be looked up. A person who is not signed in cannot list or search usernames.</li>
+        <li>If you created your account with a version of Majestic 35 earlier than 2.23, your email address (or your Apple private relay address) was kept with your username, so that accounts with a password could sign in with the username as well. Starting with version 2.24, you sign in with your email address, and the first time you open the app while signed in and connected to the internet, it removes your address from that place. Until then, anyone who knows or guesses your exact username, including a person who is not signed in, can look up that address. For every account, the Firebase user ID can be looked up this way. Signed-in users can search for usernames by their first letters, so they can find a username without knowing it. A person who is not signed in cannot list or search usernames.</li>
         <li>Older movie records created before the current private-note storage separation may contain legacy note fields in records that anyone who can see your library can read. The current version of the app moves those notes to the Private Notes area the first time it loads your library. Do not treat legacy notes as confidential until then.</li>
       </ol>
       <p>Do not place highly sensitive information in your username, profile, reviews, lists, shared content, or legacy notes. Other users may copy information that was visible to them, and deleting it from Majestic 35 may not delete copies they made outside the app.</p>
@@ -201,7 +201,7 @@
       <p>Majestic 35 uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
 
       <h3>Other Image Hosts</h3>
-      <p>Most poster and backdrop requests use TMDB. Current app data can also contain an absolute image URL. If the app loads one, the host of that URL receives your IP address and related request information and may process it under its own privacy policy.</p>
+      <p>Starting with version 2.24, the app loads poster and backdrop images only from TMDB. In earlier versions, a stored image address can name another host. That host then receives your IP address and related request information and may process it under its own privacy policy.</p>
 
       <h3>Apple</h3>
       <p>Apple distributes the app and provides operating-system services. If you choose Sign in with Apple, Apple confirms your identity and shares your email address or a private relay address with us, and Apple knows that you use Majestic 35. When you delete your account, the app asks Apple to end this connection. You can also end it yourself in your Apple Account settings. Apple App Attest may process device and app-integrity information when App Check verifies a request. Local notification permission and delivery are controlled through iOS. Apple processes information under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple’s Privacy Policy</a>.</p>
@@ -396,7 +396,7 @@
               <td>App requests, movie searches, interactions, crash and diagnostic information</td>
               <td>Your device, Firebase, TMDB</td>
               <td>App functionality, security, debugging, reliability</td>
-              <td>Google/Firebase; TMDB for search, matching, movie, and image requests; Apple for App Attest; Letterboxd for sync requests; an image host when an absolute image URL is loaded</td>
+              <td>Google/Firebase; TMDB for search, matching, movie, and image requests; Apple for App Attest; Letterboxd for sync requests; another image host in versions earlier than 2.24</td>
             </tr>
             <tr>
               <td>Geolocation data</td>
