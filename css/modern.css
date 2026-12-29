@@ -388,6 +388,119 @@ h3 a::after {
     color: var(--muted);
 }
 
+/* Privacy policy
+   ========================================================================== */
+
+.policy {
+    /* Lets the wide tables scroll inside the grid instead of stretching it. */
+    min-width: 0;
+    /* Halves the page's section gap, so the title sits near the home link. */
+    margin-top: calc(-0.5 * clamp(3rem, 7vw, 5rem));
+}
+
+.policy > * {
+    max-width: 42rem;
+}
+
+.policy > .policy-table {
+    max-width: none;
+}
+
+.policy > * + * {
+    margin-top: 1rem;
+}
+
+.policy h1 {
+    font-size: 1.75rem;
+}
+
+.policy > h2 {
+    max-width: none;
+    margin-top: 3rem;
+    margin-bottom: 0;
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--strong-rule);
+    color: var(--emerald);
+}
+
+.policy > h3 {
+    margin-top: 1.75rem;
+}
+
+.policy > h3 + * {
+    margin-top: 0.5rem;
+}
+
+.policy a {
+    text-decoration: underline;
+}
+
+.policy a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.policy ul,
+.policy ol {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    padding-left: 1.5rem;
+}
+
+.policy ul {
+    list-style: disc;
+}
+
+.policy li::marker {
+    color: var(--muted);
+}
+
+.policy-table {
+    overflow-x: auto;
+}
+
+.policy-table:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 2px;
+}
+
+.policy table {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+/* Keeps columns readable on a phone, where the table scrolls sideways. */
+.policy-table-wide table {
+    min-width: 50rem;
+}
+
+.policy th,
+.policy td {
+    padding: 0.7rem 1.25rem 0.7rem 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.policy th:last-child,
+.policy td:last-child {
+    padding-right: 0;
+}
+
+.policy th {
+    border-bottom: 1px solid var(--strong-rule);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    vertical-align: bottom;
+}
+
+.policy td {
+    border-top: 1px solid var(--rule);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
